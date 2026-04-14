@@ -1,0 +1,9 @@
+server : 
+  port : 8080
+
+routes : 
+  - path : /users
+    target : http://localhost:3000
+  
+  - path : /orders
+    target : http://localhost:4000
