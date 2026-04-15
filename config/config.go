@@ -12,13 +12,23 @@ type ServerConfig struct {
 }
 
 type Route struct {
-	Path   string `yaml:"path"`
-	Target string `yaml:"target"`
+	Path       string            `yaml:"path"`
+	Target     string            `yaml:"target"`
+	Middleware *MiddlewareConfig `yaml:"middleware"`
 }
 
 type Config struct {
 	Server ServerConfig `yaml:"server"`
 	Routes []Route      `yaml:"routes"`
+}
+
+type MiddlewareConfig struct {
+	RateLimit *RateLimitConfig `yaml:"rate_limit"`
+}
+
+type RateLimitConfig struct {
+	Request          int `yaml:"requests"`
+	DurationInMinute int `yaml:"duration_in_minute"`
 }
 
 func NewConfig(path string) *Config {

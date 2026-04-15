@@ -2,11 +2,10 @@ package router
 
 import (
 	"net/http"
-	"net/http/httputil"
 	"strings"
 )
 
-func NewRouter(proxyMap map[string]*httputil.ReverseProxy) http.HandlerFunc {
+func NewRouter(proxyMap map[string]http.Handler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		fullPath := r.URL.Path
 		firstPath := strings.Split(fullPath, "/")
