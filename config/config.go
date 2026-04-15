@@ -24,6 +24,11 @@ type Config struct {
 
 type MiddlewareConfig struct {
 	RateLimit *RateLimitConfig `yaml:"rate_limit"`
+	Logging   *LoggingConfig   `yaml:"logging"`
+}
+
+type LoggingConfig struct {
+	IsEnabled bool `yaml:"enabled"`
 }
 
 type RateLimitConfig struct {

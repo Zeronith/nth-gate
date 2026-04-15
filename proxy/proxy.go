@@ -26,6 +26,9 @@ func NewProxyMap(routes []config.Route) map[string]http.Handler {
 		}
 		var handler http.Handler = proxy
 		if v.Middleware != nil {
+			if v.Middleware.Logging != nil && v.Middleware.Logging.IsEnabled {
+				handler = middleware.Logger(handler)
+			}
 			if v.Middleware.RateLimit != nil {
 				limiter := ratelimit.NewLimiter(v.Middleware.RateLimit.Request, v.Middleware.RateLimit.DurationInMinute)
 				handler = middleware.RateLimit(limiter, handler)
