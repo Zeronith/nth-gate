@@ -14,3 +14,6 @@ routes :
     middleware : 
       logging : 
         enabled : true
+      auth : 
+        secret_env : JWT_SECRET
+        algorithm : HS256 

@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"os"
 
 	"github.com/Zeronith/api-gateway/config"
 	"github.com/Zeronith/api-gateway/middleware"
@@ -26,14 +27,23 @@ func NewProxyMap(routes []config.Route) map[string]http.Handler {
 		}
 		var handler http.Handler = proxy
 		if v.Middleware != nil {
-			if v.Middleware.Logging != nil && v.Middleware.Logging.IsEnabled {
-				handler = middleware.Logger(handler)
+			if v.Middleware.Auth != nil {
+				if v.Middleware.Auth.Algorithm == "" {
+					v.Middleware.Auth.Algorithm = "HS256"
+				}
+				secret := os.Getenv(v.Middleware.Auth.SecretEnv)
+				if secret == "" {
+					log.Fatalf("JWT secret env variable %s is not set", v.Middleware.Auth.SecretEnv)
+				}
+				handler = middleware.Authenticate(v.Middleware.Auth.Algorithm, secret, handler)
 			}
 			if v.Middleware.RateLimit != nil {
 				limiter := ratelimit.NewLimiter(v.Middleware.RateLimit.Request, v.Middleware.RateLimit.DurationInMinute)
 				handler = middleware.RateLimit(limiter, handler)
 			}
-			// We can add other middleware here
+			if v.Middleware.Logging != nil && v.Middleware.Logging.IsEnabled {
+				handler = middleware.Logger(handler)
+			}
 		}
 		handlerMap[v.Path] = handler
 	}

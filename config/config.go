@@ -25,6 +25,12 @@ type Config struct {
 type MiddlewareConfig struct {
 	RateLimit *RateLimitConfig `yaml:"rate_limit"`
 	Logging   *LoggingConfig   `yaml:"logging"`
+	Auth      *AuthConfig      `yaml:"auth"`
+}
+
+type AuthConfig struct {
+	SecretEnv string `yaml:"secret_env"`
+	Algorithm string `yaml:"algorithm"`
 }
 
 type LoggingConfig struct {
